@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car insurance risk pricing | Nithish Kannan</title><style>
+:root{--bg:#fff;--card:#f6f7f9;--ink:#14171c;--mute:#5a6270;--line:#e3e6ea;--a:#2a78d6;--b:#eb6834}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--card:#222325;--ink:#f1f2f4;--mute:#a7adb8;--line:#34363a;--a:#3987e5;--b:#d95926}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 60px}h1{font-size:2rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.2rem;margin:40px 0 8px}
+p{margin:8px 0;max-width:68ch}.mute{color:var(--mute)}a{color:var(--a)}
+.controls{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0 16px}label{display:block;font-size:.85rem;color:var(--mute)}
+select{display:block;font:inherit;padding:6px 8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-width:160px}
+input[type=range]{width:min(420px,80vw)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--card);border-radius:10px;padding:16px}.big{font-size:2.2rem;font-weight:650}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font-size:12px}.grid{stroke:var(--line)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:.8rem;display:none;white-space:pre}
+</style></head><body><main>
+<h1>Car insurance risk pricing</h1>
+<p><strong>If every driver pays the same price, who pays too much?</strong> Choose a driver and car to see what the model expects in claims, compared with one flat price.</p>
+<div class="controls" id="f"></div>
+<div class="tiles"><div class="tile"><div>Expected claim cost per year</div><div class="big" id="cost"></div><div class="mute" id="vs"></div></div>
+<div class="tile"><div>Claims per year</div><div class="big" id="freq"></div><div class="mute">expected number of claims</div></div></div>
+<p class="mute">A study model on 2004 and 2005 data. It covers claim cost only and is not an insurance quote. This demo does not use gender.</p>
+<h2>Does a higher model price mean higher real cost?</h2>
+<p>Policies the model had not seen, in ten equal groups from cheapest to dearest. This test used the full model, which includes gender.</p>
+<p class="mute"><span class="key" style="background:var(--a)"></span>Actual cost (bars) &nbsp; <span class="key" style="background:var(--b)"></span>Model price (line)</p>
+<svg id="c" viewBox="0 0 800 340" role="img" aria-label="Actual claim cost and model price by price group"></svg>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Actual cost</th><th>Model price</th></tr></thead><tbody id="t"></tbody></table></div>
+<h2>Limits</h2><p class="mute">Most claim cost is luck. The model spreads prices too far at both ends, and one old year split at random does not show how it holds up over time. Age needs legal and fairness review before real use.</p>
+<p><a href="https://github.com/Nk-211/car-insurance-pricing">Code and data source</a></p>
+<p class="mute">By Nithish Kannan. <a href="https://nk-211.github.io">Portfolio</a></p></main><div id="tip"></div>
+<script>const D={"freq":{"b":-1.825158414258214,"w":{"veh_body":{"COUPE":0.380125,"HBACK":-0.041705,"HDTOP":0.00239,"MIBUS":-0.124673,"OTHER":0.219976,"PANVN":0.030463,"SEDAN":-0.01688,"STNWG":-0.063362,"TRUCK":-0.106351,"UTE":-0.244495},"veh_age":{"1":-0.005576,"2":0.061375,"3":-0.00762,"4":-0.012691},"area":{"A":0.009202,"B":0.063637,"C":0.015526,"D":-0.097261,"E":-0.023422,"F":0.067806},"agecat":{"1":0.27341,"2":0.095006,"3":0.039358,"4":0.013065,"5":-0.203536,"6":-0.181815},"value_band":{"1-1.5":-0.048417,"1.5-2":-0.027678,"2-3":0.076926,"<=1":-0.146093,">3":0.109758,"unknown":0.070991}}},"sev":{"b":7.620644904386864,"w":{"veh_body":{"COUPE":0.141352,"HBACK":-0.027588,"HDTOP":0.013862,"MIBUS":0.133912,"OTHER":-0.217037,"PANVN":0.003065,"SEDAN":-0.140639,"STNWG":-0.052529,"TRUCK":0.11331,"UTE":0.042509},"veh_age":{"1":-0.048033,"2":0.000414,"3":0.011414,"4":0.046422},"area":{"A":-0.091412,"B":-0.095264,"C":-0.005764,"D":-0.10443,"E":0.066329,"F":0.240758},"agecat":{"1":0.231777,"2":0.046079,"3":-0.057571,"4":-0.033331,"5":-0.130502,"6":-0.046235},"value_band":{"1-1.5":-0.00773,"1.5-2":0.008779,"2-3":-0.035582,"<=1":0.062703,">3":-0.05679,"unknown":0.038838}}},"flat":292.90454924297944,"lift":[[1,231.2,178.1],[2,232.0,208.4],[3,244.1,230.6],[4,225.4,249.3],[5,334.9,265.6],[6,263.9,282.0],[7,286.2,301.1],[8,321.5,326.6],[9,352.1,374.6],[10,437.8,503.2]]};
+const $=id=>document.getElementById(id), tip=$('tip');
+function hover(e,t){tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-200)+'px';tip.style.top=(e.clientY+12)+'px'}
+function out(){tip.style.display='none'}
+const L={"agecat": ["Driver age group", {"1": "1 (youngest)", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6 (oldest)"}], "veh_body": ["Vehicle type", {"HBACK": "Hatchback", "SEDAN": "Sedan", "STNWG": "Station wagon", "UTE": "Ute", "TRUCK": "Truck", "HDTOP": "Hardtop", "COUPE": "Coupe", "PANVN": "Panel van", "MIBUS": "Minibus", "OTHER": "Other"}], "veh_age": ["Vehicle age group", {"1": "1 (newest)", "2": "2", "3": "3", "4": "4 (oldest)"}], "value_band": ["Vehicle value", {"<=1": "Up to $10k", "1-1.5": "$10k to $15k", "1.5-2": "$15k to $20k", "2-3": "$20k to $30k", ">3": "Over $30k", "unknown": "Not recorded"}], "area": ["Area", {"A": "Area A", "B": "Area B", "C": "Area C", "D": "Area D", "E": "Area E", "F": "Area F"}]}, start={agecat:'3',veh_body:'SEDAN',veh_age:'2',value_band:'1.5-2',area:'C'};
+$('f').innerHTML=Object.entries(L).map(([k,[n,o]])=>`<div><label for="${k}">${n}</label><select id="${k}">${(k==='veh_body'?Object.keys(o):Object.keys(o).sort((a,b)=>k==='value_band'?Object.keys(o).indexOf(a)-Object.keys(o).indexOf(b):a.localeCompare(b))).map(v=>`<option value="${v}">${o[v]}</option>`).join('')}</select></div>`).join('');
+const run=t=>Math.exp(t.b+Object.keys(t.w).reduce((s,k)=>s+t.w[k][$(k).value],0));
+function calc(){const q=run(D.freq),c=q*run(D.sev),p=(c/D.flat-1)*100;$('cost').textContent='$'+Math.round(c);$('freq').textContent=q.toFixed(3);
+$('vs').textContent=Math.abs(p).toFixed(0)+'% '+(p>=0?'above':'below')+' the flat price of $'+Math.round(D.flat)}
+for(const k in L){$(k).value=start[k];$(k).onchange=calc}calc();
+const W=800,H=340,l=48,T=10,B=36,max=550,Y=v=>T+(1-v/max)*(H-T-B),w=(W-l)/10,X=i=>l+w*i+w/2;let s='';
+for(let g=0;g<=500;g+=100)s+=`<line class="grid" x1="${l}" x2="${W}" y1="${Y(g)}" y2="${Y(g)}"/><text x="${l-6}" y="${Y(g)+4}" text-anchor="end">$${g}</text>`;
+D.lift.forEach(([n,a],i)=>{const x=X(i)-w*.32,y=Y(a),bw=w*.64;s+=`<path d="M${x} ${Y(0)}V${y+4}q0-4 4-4h${bw-8}q4 0 4 4V${Y(0)}z" fill="var(--a)"/><text x="${X(i)}" y="${H-18}" text-anchor="middle">${n}</text>`});
+s+=`<path d="${D.lift.map(([n,a,p],i)=>(i?'L':'M')+X(i)+' '+Y(p)).join('')}" fill="none" stroke="var(--b)" stroke-width="2"/>`;
+D.lift.forEach(([n,a,p],i)=>s+=`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="var(--b)" stroke="var(--bg)" stroke-width="2"/>`);
+s+=`<text x="${(W+l)/2}" y="${H-2}" text-anchor="middle">Price group (1 = cheapest 10%)</text>`;
+D.lift.forEach((_,i)=>s+=`<rect data-i="${i}" x="${l+w*i}" y="${T}" width="${w}" height="${H-T-B}" fill="transparent"/>`);$('c').innerHTML=s;
+$('c').querySelectorAll('rect[data-i]').forEach(r=>{const[n,a,p]=D.lift[r.dataset.i];r.onmousemove=e=>hover(e,'Group '+n+'\nActual: $'+Math.round(a)+'\nModel: $'+Math.round(p));r.onmouseleave=out});
+$('t').innerHTML=D.lift.map(([n,a,p])=>`<tr><td>${n}</td><td>$${Math.round(a)}</td><td>$${Math.round(p)}</td></tr>`).join('');
+</script></body></html>
