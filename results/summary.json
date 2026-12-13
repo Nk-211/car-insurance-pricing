@@ -1,0 +1,72 @@
+{
+  "data_checks": {
+    "rows": 67856,
+    "missing_values": 0,
+    "exposure_outside_0_1": 0,
+    "claim_flag_disagrees_with_count": 0,
+    "claim_cost_without_claim": 0,
+    "vehicle_value_is_zero": 53
+  },
+  "scores_mean_of_3_splits": {
+    "flat": {
+      "poisson_deviance": 0.8022,
+      "gini": 0.0
+    },
+    "glm": {
+      "poisson_deviance": 0.7986,
+      "gini": 0.1133
+    },
+    "boosting": {
+      "poisson_deviance": 0.7988,
+      "gini": 0.1063
+    }
+  },
+  "scores_each_split": [
+    {
+      "flat": {
+        "poisson_deviance": 0.802211902652117,
+        "gini": 0.0
+      },
+      "glm": {
+        "poisson_deviance": 0.7984849210815724,
+        "gini": 0.11333920042505263
+      },
+      "boosting": {
+        "poisson_deviance": 0.7985113746432324,
+        "gini": 0.11118487859869419
+      }
+    },
+    {
+      "flat": {
+        "poisson_deviance": 0.8021961270380504,
+        "gini": 0.0
+      },
+      "glm": {
+        "poisson_deviance": 0.7986673817589341,
+        "gini": 0.11320952568011022
+      },
+      "boosting": {
+        "poisson_deviance": 0.7985848458099968,
+        "gini": 0.09938769459267094
+      }
+    },
+    {
+      "flat": {
+        "poisson_deviance": 0.8022541887805994,
+        "gini": 0.0
+      },
+      "glm": {
+        "poisson_deviance": 0.7986392144970816,
+        "gini": 0.11349294701077028
+      },
+      "boosting": {
+        "poisson_deviance": 0.7993367233449931,
+        "gini": 0.1083374183297594
+      }
+    }
+  ],
+  "glm_gini_without_gender": 0.1087,
+  "cheapest_10pct_actual_cost": 231,
+  "dearest_10pct_actual_cost": 438,
+  "flat_price": 293
+}
